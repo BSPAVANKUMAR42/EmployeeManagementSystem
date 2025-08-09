@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>👨‍💼 Employee Form</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(to right, #0052D4, #4364F7, #6FB1FC);
+            font-family: 'Poppins', sans-serif;
+        }
+        .container {
+            margin-top: 50px;
+            max-width: 650px;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+            font-weight: 700;
+            text-align: center;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #444;
+        }
+        .btn-primary {
+            background-color: #185180;
+            border-color: #185180;
+            font-size: 18px;
+            padding: 12px;
+            border-radius: 30px;
+            transition: 0.4s;
+            font-weight: bold;
+        }
+        .btn-primary:hover {
+            background-color: #185180;
+            border-color: #218838;
+            transform: scale(1.05);
+        }
+        .text-danger {
+            font-size: 0.9em;
+        }
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
+            transform: scale(1.02);
+        }
+
+        .card {
+            padding: 25px;
+            border-radius: 12px;
+            border: none;
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+<!--    <h2>👨‍💼Add Employee</h2>-->
+    <div class="card">
+        <h2 class="text-center mt-4" th:text="${employee.id == null ? '👨‍💼Add Employee' : '👨‍💼Edit Employee'}"></h2>
+        <form th:action="@{/employees/save}" th:object="${employee}" method="post">
+            <input type="hidden" th:field="*{id}">
+            <div class="form-group">
+                <label class="form-label">Name:</label>
+                <input type="text" class="form-control" th:field="*{name}" required placeholder="Enter full name">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Age:</label>
+                <input type="number" class="form-control" th:field="*{age}" required placeholder="Enter age">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email:</label>
+                <input type="email" class="form-control" th:field="*{email}" required placeholder="Enter email">
+                <p th:errors="*{email}" class="text-danger"
+                   th:if="${#fields.hasErrors('email')}"></p>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Role:</label>
+                <select class="form-control" th:field="*{role}" required>
+                    <option value="">Select a role</option>
+                    <option value="Manager">Manager</option>
+                    <option value="Developer">Developer</option>
+                    <option value="HR">HR</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mobile:</label>
+                <input type="text" class="form-control" th:field="*{pno}" required placeholder="Enter phone number">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Location:</label>
+                <input type="text" class="form-control" th:field="*{location}" required placeholder="Enter location">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" onclick="return confirmSave();">SAVE</button>
+        </form>
+    </div>
+
+</div>
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+
+    // Confirm before save
+    function confirmSave() {
+        return confirm("Are you sure you want to save this employee?");
+    }
+</script>
+</body>
+</html>

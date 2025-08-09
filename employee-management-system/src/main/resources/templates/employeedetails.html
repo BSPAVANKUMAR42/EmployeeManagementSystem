@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Details</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .card {
+            max-width: 500px;
+            margin: 50px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            background-color: white;
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            color: #343a40;
+            margin-bottom: 20px;
+        }
+
+        .details p {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .details b {
+            color: #007bff;
+        }
+
+        .back-btn {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+
+        }
+
+        /* Hover effect */
+        .back-btn:hover {
+            background-color: #5a6268; /* Slightly darker gray */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            color: white !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2 class="card-title"><i class="fas fa-user"></i> Employee Details</h2>
+
+    <div class="details">
+        <p><b>ID:</b> <span th:text="${employee.id}"></span></p>
+        <p><b>Name:</b> <span th:text="${employee.name}"></span></p>
+        <p><b>Role:</b> <span th:text="${employee.role}"></span></p>
+    </div>
+
+    <a th:href="@{/employees/findallemployees}" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Employees List
+    </a>
+</div>
+
+<!-- Bootstrap JS (Optional) -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

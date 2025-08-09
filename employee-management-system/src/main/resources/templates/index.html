@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management System</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Sofia">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Audiowide">
+  <style>
+    body {
+        background: linear-gradient(to right, #0052D4, #4364F7, #6FB1FC);
+        font-family: 'Poppins', sans-serif;
+    }
+    .navbar {
+        background-color: #ffffff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .navbar-brand {
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+    }
+    .navbar-brand img {
+        width: 40px;
+        height: 40px;
+        margin-right: 10px;
+    }
+    .container {
+        margin-top: 80px;
+        max-width: 1050px;
+        background-color: #ffffff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        animation: fadeIn 1.5s ease-in-out;
+
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .btn-custom {
+        font-size: 18px;
+        padding: 12px;
+        border-radius: 30px;
+        transition: 0.4s;
+        font-weight: bold;
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    .btn-primary {
+        background-color: #28a745;
+        border-color: #28a745;
+    }
+    .btn-primary:hover {
+        background-color: #218838;
+        border-color: #218838;
+        transform: scale(1.05);
+    }
+    .navbar-nav .nav-item .nav-link {
+        margin-left: 15px;
+        font-weight:bold;
+        color:black;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light">
+  <a class="navbar-brand" href="#">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="Employee Icon">
+    Employee Management System(EMS)
+  </a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a class="nav-link" th:href="@{/employees/displayEmployeeForm}"><i style='font-size:20px' class="fa fa-user-plus"></i>Add Employee</a></li>
+      <li class="nav-item"><a class="nav-link" th:href="@{/employees/findallemployees}"><i style='font-size:20px' class="fa fa-users"></i>View All Employees</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+  <p style="color:black;font-family:Sofia,sans-serif;font-size: 50px;">Welcome to Employee Management System</p><br>
+  <p style="color:black;font-family:Audiowide,sans-serif;font-size: 20px">Empowering Your Workforce, One Click at a Time</p>
+
+</div>
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
